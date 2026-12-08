@@ -4,6 +4,7 @@ import os
 import json
 import glob
 import subprocess
+import argparse
 from datetime import datetime, timezone
 
 
@@ -26,17 +27,18 @@ def modified_time(css_file):
     return modified.isoformat(timespec="milliseconds")
 
 
-def yield_files():
+def yield_files(include_google_fonts=False):
     for css_file in sorted(glob.glob("*.css")):
         name = css_file[:-4]
         with open(css_file, "r") as file:
             css_content = file.read()
         css_content = css_content.replace(" !important;", ";")
-        css_content = "\n".join(
-            line
-            for line in css_content.split("\n")
-            if not line.startswith("@import") or "fonts" not in line
-        )
+        if not include_google_fonts:
+            css_content = "\n".join(
+                line
+                for line in css_content.split("\n")
+                if not line.startswith("@import") or "fonts" not in line
+            )
         yield (
             name,
             {
@@ -49,11 +51,14 @@ def yield_files():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--with-google-fonts", action="store_true")
+    args = parser.parse_args()
     config = {
         "format": "stylebot-backup",
         "version": 1,
         "exportedAt": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
-        "styles": dict(yield_files()),
+        "styles": dict(yield_files(include_google_fonts=args.with_google_fonts)),
     }
     output = json.dumps(config, indent=2)
     print(output)

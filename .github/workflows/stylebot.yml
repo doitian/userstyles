@@ -16,10 +16,18 @@ jobs:
           fetch-depth: 0
 
       - name: Generate
-        run: python3 ./bin/build-stylebot-file.py > stylebot.json
+        run: |
+          python3 ./bin/build-stylebot-file.py > stylebot.json
+          python3 ./bin/build-stylebot-file.py --with-google-fonts > stylebot-with-google-fonts.json
 
-      - name: Upload Artifact
+      - name: Upload Stylebot Artifact
         uses: actions/upload-artifact@v7
         with:
           name: stylebot.json
           path: stylebot.json
+
+      - name: Upload Stylebot Artifact with Google Fonts
+        uses: actions/upload-artifact@v7
+        with:
+          name: stylebot-with-google-fonts.json
+          path: stylebot-with-google-fonts.json
