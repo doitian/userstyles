@@ -12,23 +12,20 @@
   }
 }
 
-[data-testid="sidebarColumn"],
-[data-testid="SideNav_NewTweet_Button"],
-[data-testid="SideNav_AccountSwitcher_Button"],
-header nav div[dir]:not([aria-live]) {
+aside.outline-focus {
   display: none;
 }
 
-header[role="banner"] {
+.sticky {
   opacity: 0.2;
   transition: opacity 0.15s;
 }
 
-header[role="banner"]:is(:hover, :focus-within) {
+.sticky:is(:hover, :focus-within) {
   opacity: 1;
 }
 
-[data-testid="tweetText"] {
+.text-body {
   font-family: var(--iy-sans-font);
   font-size: 1.3rem;
   line-height: 1.5;
