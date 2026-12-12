@@ -12,28 +12,25 @@
   }
 }
 
-[data-testid="sidebarColumn"],
-[data-testid="SideNav_NewTweet_Button"],
-[data-testid="SideNav_AccountSwitcher_Button"],
-header nav div[dir]:not([aria-live]) {
+main + aside {
   display: none;
 }
 
-header[role="banner"] {
+[data-app-frame-nav] {
   opacity: 0.2;
   transition: opacity 0.15s;
 }
 
-header[role="banner"]:is(:hover, :focus-within) {
+[data-app-frame-nav]:is(:hover, :focus-within) {
   opacity: 1;
 }
 
-[data-testid="tweetText"] {
+article .text-primary.font-normal {
   font-family: var(--iy-sans-font);
   font-size: 1.3rem;
   line-height: 1.5;
 }
 
-[aria-label="1 unread items"] {
+[aria-label="Chat (1 unread conversation)"] {
   display: none;
 }
