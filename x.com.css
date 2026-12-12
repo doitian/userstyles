@@ -12,25 +12,25 @@
   }
 }
 
-aside.outline-focus {
+main + aside {
   display: none;
 }
 
-.sticky {
+[data-app-frame-nav] {
   opacity: 0.2;
   transition: opacity 0.15s;
 }
 
-.sticky:is(:hover, :focus-within) {
+[data-app-frame-nav]:is(:hover, :focus-within) {
   opacity: 1;
 }
 
-.text-body {
+article .text-primary.font-normal {
   font-family: var(--iy-sans-font);
   font-size: 1.3rem;
   line-height: 1.5;
 }
 
-[aria-label="1 unread items"] {
+[aria-label="Chat (1 unread conversation)"] {
   display: none;
 }
