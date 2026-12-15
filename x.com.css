@@ -12,7 +12,8 @@
   }
 }
 
-main + aside {
+main + aside,
+[data-testid="sidebarColumn"] {
   display: none;
 }
 
@@ -25,7 +26,8 @@ main + aside {
   opacity: 1;
 }
 
-article .text-primary.font-normal {
+article .text-primary.font-normal,
+[data-testid="tweetText"] {
   font-family: var(--iy-sans-font);
   font-size: 1.3rem;
   line-height: 1.5;
